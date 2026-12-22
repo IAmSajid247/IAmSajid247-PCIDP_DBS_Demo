@@ -1,0 +1,18 @@
+# Optional: always-on link with a password, hosted on Render (render.com).
+# Put this folder in a private GitHub repository, then in Render choose New > Blueprint.
+# Render asks for the two passwords. Visitors sign in as "demo". "admin" can download the full log.
+services:
+  - type: web
+    name: trading-journey-demo
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEMO_PASS
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
